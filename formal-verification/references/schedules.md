@@ -1,0 +1,9 @@
+# Concurrent changes
+
+Pick a concrete bad outcome and its serial contract. Trace the actual synchronization and ownership transfers. Include distinct operations such as reading, claiming, publishing, canceling, retiring and retrying whenever the code can interleave them. Only treat a combined step as atomic when the implementation guarantees that property.
+
+- Start from a reachable state. Model workers, items, versions, queue sizes, transition guards, enabled choices and the step bound explicitly. Check an optimized transition is reachable. Do not require every trace to finish if checking safety on prefixes. Allow a terminal state to stutter when necessary to retain early failures.
+- Compare with the set of legal serial outcomes, including ordering constraints. For example, a work item retired during migration cannot later be committed by the old owner. Track item identities to distinguish lost work from a duplicate that happens to keep the count equal.
+- Check safety separately from progress. No duplicate execution does not imply eventual execution. Define fairness and blocking behavior before making liveness claims. Include an adversarial control such as splitting a compare-and-set into a read and a write.
+- Enumerate every permitted choice for small finite cases, or use a verifier or the [solver](solver.md) to search for an execution containing a violation. Keep a replayable trace. Report workers, steps, schedules explored, and omitted behaviors. A sequentially consistent model alone cannot prove visibility or ordering for relaxed operations. Check the language memory model and actual synchronization separately.
+- Reproduce risky schedules in integration tests with controlled barriers or a deterministic executor. Use stress tests as additional evidence only. Never introduce waits into production for a test.

@@ -1,0 +1,11 @@
+(declare-const a (_ BitVec 32))
+(declare-const b (_ BitVec 32))
+(define-fun domain () Bool true)
+(define-fun wide () (_ BitVec 33)
+  (bvadd ((_ zero_extend 1) a) ((_ zero_extend 1) b)))
+(define-fun expected () (_ BitVec 32) ((_ extract 32 1) wide))
+(define-fun fast () (_ BitVec 32)
+  (bvadd (bvand a b) (bvlshr (bvxor a b) (_ bv1 32))))
+(define-fun bad () Bool (distinct expected fast))
+(define-fun control () Bool
+  (distinct expected (bvlshr (bvadd a b) (_ bv1 32))))
