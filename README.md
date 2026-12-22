@@ -1,4 +1,4 @@
-# Skills
+# RStack
 
 The 48 skills I use with Claude Code. Each folder holds a `SKILL.md` with short instructions for one kind of job: debugging, benchmarking, reviews, releases, Windows apps and Minecraft plugins.
 
@@ -9,16 +9,16 @@ They are written for how I work, mostly on a Windows PC, so expect some strong o
 Copy the folders you want into your skills folder:
 
 ```powershell
-git clone https://github.com/Riqqqque/skills.git
+git clone https://github.com/Riqqqque/RStack.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse skills\systematic-debugging "$HOME\.claude\skills\"
+Copy-Item -Recurse RStack\systematic-debugging "$HOME\.claude\skills\"
 ```
 
 A new chat picks them up. Some skills mention others by name, so copy those too if you want the full workflow.
 
 ## Extra setup
 
-- `formal-verification` runs a pinned copy of the Z3 solver on Windows x64. From the cloned `skills` folder:
+- `formal-verification` runs a pinned copy of the Z3 solver on Windows x64. From the cloned `RStack` folder:
 
   ```powershell
   python -m pip install --no-deps --only-binary :all: --require-hashes --target "$HOME\.claude\tools\formal-verification\z3-5.5.0.0" -r formal-verification\scripts\requirements-win-x64.txt
@@ -82,10 +82,10 @@ A new chat picks them up. Some skills mention others by name, so copy those too 
 
 ## Credits and license
 
-These 16 are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT). The license is in each folder:
+RStack is under the [MIT license](LICENSE).
+
+These 16 are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (MIT). That license is in each folder and still applies:
 
 `architect`, `benchmark-checklist`, `blast-radius`, `correct`, `create-verification-skill`, `how`, `interrogate`, `maintain-verification-skill`, `recall`, `reflect`, `sharpen`, `show-me-your-work`, `tdd`, `technical-writing`, `unslop`, `why`
 
 Some of the others cover the same ground as skills from [Trail of Bits](https://github.com/trailofbits/skills), [Superpowers](https://github.com/obra/superpowers), [dotnet/skills](https://github.com/dotnet/skills), [mattpocock/skills](https://github.com/mattpocock/skills), [WinApp CLI](https://github.com/microsoft/winappCli) and [OpenAI](https://github.com/openai/skills). The text here is not copied from them, but they are worth a look.
-
-The remaining skills don't have a license yet.
