@@ -1,6 +1,6 @@
 # RStack
 
-The 48 skills I use with Claude Code. Each folder holds a `SKILL.md` with short instructions for one kind of job: debugging, benchmarking, reviews, releases, Windows apps and Minecraft plugins.
+The 49 skills I use with Claude Code. Each folder holds a `SKILL.md` with short instructions for one kind of job: debugging, benchmarking, reviews, releases, Windows apps and Minecraft plugins.
 
 They are written for how I work, mostly on a Windows PC, so expect some strong opinions. Read a skill before you use it and change what doesn't fit.
 
@@ -45,6 +45,7 @@ A new chat picks them up. Some skills mention others by name, so copy those too 
 | [failure-injection](failure-injection/SKILL.md) | Test resilience to timeouts, unavailable storage, cancellation, malformed input, partial writes or races using bounded disposable fixtures. |
 | [feature-parity-audit](feature-parity-audit/SKILL.md) | Compare a replacement, port, redesign or rewrite to an earlier working version for lost features and behavioral differences. |
 | [formal-verification](formal-verification/SKILL.md) | Verify correctness when implementing or reviewing performance optimizations, including faster math, caches, batching, fewer allocations, parallel scheduling and lock changes. |
+| [game-icon-art](game-icon-art/SKILL.md) | Draw and refine original SVG icons for game HUDs and shops, with a local renderer and actual-size comparisons. |
 | [gh-fix-ci](gh-fix-ci/SKILL.md) | Investigate failing GitHub Actions jobs on a branch or pull request. |
 | [how](how/SKILL.md) | Explain how an existing code path, feature or subsystem works in a repository. |
 | [implementation-depth](implementation-depth/SKILL.md) | Implement or verify a feature end to end across relevant UI, service, storage, configuration and runtime boundaries. |
