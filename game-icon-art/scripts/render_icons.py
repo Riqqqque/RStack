@@ -4,7 +4,9 @@ import os
 from pathlib import Path
 import sys
 
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+# The Windows offscreen backend can render text as missing-glyph boxes.
+if sys.platform != "win32":
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtCore import QRect, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QFont, QGuiApplication, QImage, QPainter
@@ -53,7 +55,7 @@ def check_alpha(image, path):
         raise ValueError(f"Rendering is fully transparent: {path.name}")
 
 
-def compare(inputs, sizes, background, output):
+def compare(inputs, labels, sizes, background, output):
     column = max(max(sizes) + 24, 140)
     sheet_width = 64 + column * len(inputs)
     sheet_height = 38 + sum(size + 24 for size in sizes)
@@ -88,9 +90,9 @@ def compare(inputs, sizes, background, output):
     try:
         painter.setFont(QFont("Sans Serif", 10))
         painter.setPen(QColor("#f1f4ff"))
-        for index, path in enumerate(inputs):
+        for index, title in enumerate(labels):
             x = 64 + index * column
-            label = painter.fontMetrics().elidedText(path.stem, Qt.ElideRight, column - 10)
+            label = painter.fontMetrics().elidedText(title, Qt.ElideRight, column - 10)
             painter.drawText(QRect(x, 0, column, 36), Qt.AlignCenter, label)
 
         top = 38
@@ -118,10 +120,14 @@ def compare(inputs, sizes, background, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", nargs="+", type=Path, help="SVG drafts or PNG references")
+    parser.add_argument("--labels", nargs="+", help="One display label per input, in the same order")
     parser.add_argument("--sizes", nargs="+", type=int, default=[48, 103, 256])
     parser.add_argument("--background", default="#232936", help="Opaque comparison color")
     parser.add_argument("--out-dir", type=Path, default=Path("rendered"))
     args = parser.parse_args()
+    if args.labels is not None and len(args.labels) != len(args.inputs):
+        parser.error("--labels needs one label for each input")
+    labels = args.labels or [path.stem for path in args.inputs]
     sizes = sorted(set(args.sizes))
     color = QColor(args.background)
     if not color.isValid() or color.alpha() != 255:
@@ -133,7 +139,7 @@ def main():
 
     app = QGuiApplication([])
     try:
-        compare(args.inputs, sizes, color, args.out_dir)
+        compare(args.inputs, labels, sizes, color, args.out_dir)
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
 
